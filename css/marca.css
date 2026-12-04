@@ -529,6 +529,19 @@ img {
   line-height: 1.5;
 }
 
+.brandbook-panel > .download-button {
+  color: var(--brand-red);
+  border-color: #fff;
+  background: #fff;
+}
+
+.brandbook-panel > .download-button:hover:not(:disabled) {
+  color: #fff;
+  border-color: #fff;
+  background: transparent;
+  box-shadow: 0 0 18px rgba(255, 255, 255, .3);
+}
+
 .availability-note {
   display: inline-flex;
   align-items: center;
@@ -620,7 +633,7 @@ img {
 .template-card p {
   margin: 0 0 15px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .logo-file-list {
