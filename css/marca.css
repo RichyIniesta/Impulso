@@ -1,6 +1,8 @@
 /* =========================================================
    BRADESCO MÉXICO · MARCA
-   Estilos de la página de recursos institucionales
+   Página de recursos institucionales
+   Estructura: variables → base → panel lateral → contenido
+   → recursos → responsive → accesibilidad
    ========================================================= */
 
 /* 01. Tipografía */
@@ -20,6 +22,13 @@
 
 @font-face {
   font-family: "Bradesco Sans";
+  src: url("../assets/fonts/BradescoSans/WOFF2/BradescoSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bradesco Sans";
   src: url("../assets/fonts/BradescoSans/WOFF2/BradescoSans-SemiBold.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
@@ -32,14 +41,15 @@
   font-display: swap;
 }
 
-/* 02. Variables globales */
+/* 02. Variables */
 :root {
-  --red: #CC092F;
-  --red-dark: #A80728;
-  --pink: #E56B83;
+  --brand-red: #CC092F;
+  --brand-red-dark: #A80728;
+  --brand-pink: #E56B83;
   --ink: #28252A;
   --muted: #77737A;
   --line: #EAE7E7;
+  --paper: #F8F7F7;
   --white: #FFFFFF;
   --font: "Bradesco Sans", Arial, sans-serif;
   --sidebar-width: 41.2%;
@@ -78,25 +88,26 @@ img {
   max-width: 100%;
 }
 
-/* 04. Distribución */
+/* 04. Estructura principal */
 .brand-page {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   min-height: 100vh;
+  background: var(--white);
 }
 
-/* 05. Panel lateral */
+/* 05. Panel lateral rojo */
 .brand-sidebar {
   position: sticky;
   top: 0;
   display: flex;
-  height: 100vh;
-  min-height: 650px;
   flex-direction: column;
-  padding: 25px clamp(26px, 2.8vw, 44px);
+  height: 100vh;
+  min-height: 680px;
+  padding: 25px clamp(26px, 2.8vw, 44px) 24px;
   overflow: hidden;
   color: var(--white);
-  background: var(--red);
+  background: var(--brand-red);
 }
 
 .back-link {
@@ -144,18 +155,36 @@ img {
   object-position: left center;
 }
 
-.sidebar-content h1 {
-  margin: 0 0 28px;
+.sidebar-kicker {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, .68);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.sidebar-intro h1 {
+  margin: 0 0 14px;
   font-size: clamp(36px, 3.4vw, 54px);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -.045em;
 }
 
+.sidebar-intro > p:last-child {
+  max-width: 440px;
+  margin: 0;
+  color: rgba(255, 255, 255, .82);
+  font-size: clamp(14px, 1.15vw, 18px);
+  line-height: 1.35;
+}
+
 .resource-nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
+  margin-top: 22px;
 }
 
 .resource-link {
@@ -172,7 +201,10 @@ img {
   text-align: center;
   font-size: clamp(11px, .95vw, 14px);
   line-height: 1.2;
-  transition: transform .3s var(--ease), box-shadow .3s ease;
+  transition:
+    transform .3s var(--ease),
+    box-shadow .3s ease,
+    background .3s ease;
 }
 
 .resource-link:hover,
@@ -187,7 +219,7 @@ img {
 .back-link:focus-visible,
 .download-button:focus-visible,
 .logo-file:focus-visible {
-  outline: 2px solid var(--red);
+  outline: 2px solid #fff;
   outline-offset: 4px;
 }
 
@@ -196,7 +228,7 @@ img {
   width: 38px;
   height: 38px;
   place-items: center;
-  color: var(--pink);
+  color: var(--brand-pink);
 }
 
 .resource-icon svg {
@@ -209,7 +241,23 @@ img {
   stroke-linejoin: round;
 }
 
-/* 06. Panel de contenido */
+.sidebar-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+  color: rgba(255, 255, 255, .62);
+  font-size: 10px;
+}
+
+.sidebar-footer span:first-child {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+/* 06. Panel blanco desplazable */
 .content-panel {
   height: 100vh;
   min-width: 0;
@@ -237,8 +285,28 @@ img {
 
 .section-header {
   max-width: 850px;
-  margin: 0 auto 36px;
+  margin: 0 auto 42px;
   text-align: center;
+}
+
+.section-overline,
+.file-index {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--brand-red);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: var(--brand-red);
+  font-size: clamp(28px, 3vw, 43px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.045em;
 }
 
 .section-header-left {
@@ -247,35 +315,62 @@ img {
   text-align: left;
 }
 
-.section-header h2 {
-  margin: 0;
-  color: var(--red);
-  font-size: clamp(28px, 3vw, 43px);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -.04em;
+.section-description {
+  max-width: 620px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 /* 07. Fondos institucionales */
 .featured-banner {
   overflow: hidden;
-  background: var(--red);
+  background: var(--brand-red);
   border-radius: 22px;
   box-shadow: 0 16px 38px rgba(90, 0, 24, .1);
 }
 
 .featured-banner img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1.92 / 1;
-  object-fit: cover;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.funds-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 54px 0 24px;
+}
+
+.funds-intro h3,
+.asset-group-heading h3 {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.funds-intro .section-overline {
+  margin-bottom: 7px;
+}
+
+.funds-intro > p {
+  max-width: 310px;
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .wallpaper-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 34px;
 }
 
 .wallpaper-card {
@@ -292,6 +387,7 @@ img {
 }
 
 .wallpaper-preview {
+  position: relative;
   display: block;
   overflow: hidden;
   background: #F0EEEE;
@@ -309,21 +405,36 @@ img {
   transform: scale(1.045);
 }
 
+.preview-label {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  padding: 6px 9px;
+  color: #fff;
+  background: rgba(30, 25, 28, .72);
+  font-size: 9px;
+}
+
 .wallpaper-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   padding: 14px 12px;
 }
 
-.wallpaper-meta h3 {
+.wallpaper-meta .file-index {
+  margin-bottom: 5px;
+  font-size: 8px;
+}
+
+.wallpaper-meta h4 {
   margin: 0;
   font-size: 12px;
   font-weight: 600;
 }
 
-/* 08. Botones */
+/* 08. Botones de descarga */
 .download-button {
   display: inline-flex;
   align-items: center;
@@ -331,15 +442,19 @@ img {
   gap: 8px;
   min-height: 39px;
   padding: 10px 13px;
-  border: 1px solid var(--red);
+  border: 1px solid var(--brand-red);
   border-radius: 0;
-  color: var(--red);
+  color: var(--brand-red);
   background: #fff;
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
-  transition: color .25s ease, background .25s ease, box-shadow .25s ease, transform .25s var(--ease);
+  transition:
+    color .25s ease,
+    background .25s ease,
+    box-shadow .25s ease,
+    transform .25s var(--ease);
 }
 
 .download-button svg {
@@ -352,191 +467,143 @@ img {
   stroke-linejoin: round;
 }
 
-.download-button:hover {
+.download-button:hover:not(:disabled) {
   color: #fff;
-  background: var(--red);
+  background: var(--brand-red);
   transform: translateY(-2px);
   box-shadow: 0 7px 18px rgba(204, 9, 47, .2);
 }
 
-/* 09. Brandbook: tarjeta roja con portada PDF */
-.brandbook-card {
+.download-button.is-disabled,
+.download-button:disabled {
+  color: #AAA5A8;
+  border-color: #DEDADB;
+  background: #F5F3F3;
+  cursor: not-allowed;
+}
+
+/* 09. Brandbook */
+.brandbook-section {
+  background: #FCFBFB;
+}
+
+.brandbook-panel {
   display: grid;
-  grid-template-columns: minmax(90px, .65fr) minmax(0, 1.2fr) minmax(180px, .9fr);
+  grid-template-columns: 110px minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(20px, 3vw, 42px);
-  min-height: 330px;
-  padding: clamp(24px, 3.2vw, 44px);
-  overflow: hidden;
-  color: #fff;
-  background: var(--red);
-  border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(100, 0, 24, .15);
+  gap: 25px;
+  padding: clamp(22px, 3vw, 38px);
+  border: 1px solid var(--line);
+  background: #fff;
 }
 
-.brandbook-mark {
+.brandbook-symbol {
   display: grid;
+  width: 100px;
+  aspect-ratio: 1;
   place-items: center;
+  color: var(--brand-pink);
+  background: #FFF4F6;
 }
 
-.brandbook-mark img {
-  width: min(100%, 150px);
-  filter: drop-shadow(0 8px 18px rgba(70, 0, 15, .16));
+.brandbook-symbol svg,
+.brandbook-symbol img {
+  width: 56px;
+  max-height: 72px;
+  object-fit: contain;
 }
 
-.brandbook-preview {
-  height: 270px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 12px 30px rgba(60, 0, 15, .2);
+.brandbook-copy h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.03em;
 }
 
-.brandbook-preview iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  background: #fff;
+.brandbook-copy p {
+  max-width: 420px;
+  margin: 0 0 13px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-.brandbook-actions {
+.availability-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8A8589;
+  font-size: 10px;
+}
+
+.availability-note i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C6A45A;
+}
+
+/* 10. Plantillas y logotipos */
+.asset-group + .asset-group {
+  margin-top: 52px;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+
+.asset-group-heading {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: end;
+  justify-content: space-between;
   gap: 22px;
+  margin-bottom: 20px;
 }
 
-.brandbook-actions h3 {
+.asset-group-heading .file-index {
+  margin-bottom: 7px;
+}
+
+.asset-group-heading > p {
+  max-width: 250px;
   margin: 0;
-  color: #fff;
-  font-size: clamp(21px, 2vw, 28px);
-  font-weight: 700;
-  line-height: 1.15;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
 }
 
-.download-button-light {
-  color: var(--red);
-  border-color: #fff;
-  background: #fff;
-}
-
-.download-button-light:hover {
-  color: var(--red-dark);
-  border-color: #fff;
-  background: #fff;
-  box-shadow: 0 0 22px rgba(255, 255, 255, .48);
-}
-
-/* 10. Plantillas */
 .template-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .template-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
+  position: relative;
+  min-height: 205px;
+  padding: 22px;
   border: 1px solid var(--line);
   background: #fff;
-  transition: transform .3s var(--ease), box-shadow .3s ease;
 }
 
-.template-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(35, 20, 24, .08);
+.template-number {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #C9C3C6;
+  font-size: 11px;
 }
 
-.template-card h3 {
-  min-height: 38px;
-  margin: 18px 0 16px;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.template-art {
-  position: relative;
-  display: flex;
-  width: 100%;
-  height: 150px;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  overflow: hidden;
-  background: #F8F3F4;
-}
-
-.template-art span {
-  display: block;
-  background: var(--red);
-}
-
-.template-art-vertical span {
-  width: 24px;
-  height: 76px;
-}
-
-.template-art-vertical span:nth-child(2) {
-  height: 105px;
-  background: #E56B83;
-}
-
-.template-art-horizontal span {
-  width: 54px;
-  height: 42px;
-}
-
-.template-art-horizontal span:nth-child(2) {
-  height: 66px;
-  background: #E56B83;
-}
-
-.template-art-informa {
-  flex-direction: column;
-  gap: 5px;
-  color: #fff;
-  background: var(--red);
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.template-art-informa i {
-  width: 62%;
-  height: 2px;
-  background: rgba(255, 255, 255, .7);
-}
-
-.template-art-informa b {
-  font-size: 22px;
-  font-weight: 400;
-}
-
-/* 11. Descarga ZIP de logotipos */
-.logos-download {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-top: 38px;
-  padding: 25px 28px;
-  color: #fff;
-  background: var(--red);
-}
-
-.logos-download-mark {
+.template-icon {
   display: grid;
-  width: 48px;
-  height: 48px;
-  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 16px;
   place-items: center;
-  border: 1px solid rgba(255, 255, 255, .4);
+  color: var(--brand-pink);
+  background: #FFF4F6;
 }
 
-.logos-download-mark svg {
-  width: 25px;
+.template-icon svg {
+  width: 22px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.4;
@@ -544,15 +611,74 @@ img {
   stroke-linejoin: round;
 }
 
-.logos-download h3 {
-  flex: 1;
-  margin: 0;
-  color: #fff;
-  font-size: 18px;
+.template-card h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.template-card p {
+  margin: 0 0 15px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.logo-file-list {
+  border-top: 1px solid var(--line);
+}
+
+.logo-file {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--line);
+  transition: padding .25s var(--ease), background .25s ease;
+}
+
+.logo-file:hover {
+  padding-inline: 10px;
+  background: #FFF9FA;
+}
+
+.file-type {
+  display: inline-grid;
+  width: 42px;
+  height: 30px;
+  place-items: center;
+  color: var(--brand-red);
+  background: #FFF0F3;
+  font-size: 10px;
   font-weight: 700;
 }
 
-/* 12. Pie */
+.file-name {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.file-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--brand-red);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.file-action b {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.folder-note {
+  margin: 13px 0 0;
+  color: #89848A;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* 11. Pie del contenido */
 .content-footer {
   display: flex;
   justify-content: space-between;
@@ -564,15 +690,27 @@ img {
 }
 
 .content-footer span {
-  color: var(--red);
+  color: var(--brand-red);
   font-weight: 700;
 }
 
 .content-footer a:hover {
-  color: var(--red);
+  color: var(--brand-red);
 }
 
-/* 13. Responsive */
+/* 12. Animación de entrada y navegación activa */
+@media (prefers-reduced-motion: no-preference) {
+  .resource-section {
+    animation: section-appear .7s var(--ease) both;
+  }
+
+  @keyframes section-appear {
+    from { opacity: .65; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* 13. Adaptación a pantallas medianas */
 @media (max-width: 1100px) {
   :root {
     --sidebar-width: 38%;
@@ -597,6 +735,19 @@ img {
     font-size: 10px;
   }
 
+  .brandbook-panel {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .brandbook-symbol {
+    width: 76px;
+  }
+
+  .brandbook-panel > .download-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
   .wallpaper-grid {
     gap: 9px;
   }
@@ -605,32 +756,9 @@ img {
     align-items: flex-start;
     flex-direction: column;
   }
-
-  .brandbook-card {
-    grid-template-columns: 75px minmax(0, 1fr);
-  }
-
-  .brandbook-mark img {
-    width: 72px;
-  }
-
-  .brandbook-preview {
-    height: 245px;
-  }
-
-  .brandbook-actions {
-    grid-column: 2;
-  }
-
-  .template-grid {
-    gap: 10px;
-  }
-
-  .template-card {
-    padding: 14px;
-  }
 }
 
+/* 14. Móvil: panel lateral arriba y contenido debajo */
 @media (max-width: 760px) {
   :root {
     --content-padding: 22px;
@@ -644,11 +772,11 @@ img {
     position: relative;
     height: auto;
     min-height: 0;
-    padding: 18px 22px 24px;
+    padding: 18px 22px 22px;
   }
 
   .sidebar-content {
-    margin: 38px 0 0;
+    margin: 42px 0 0;
   }
 
   .brand-logo {
@@ -660,13 +788,21 @@ img {
     max-height: 100px;
   }
 
-  .sidebar-content h1 {
-    margin-bottom: 20px;
+  .sidebar-intro h1 {
     font-size: 42px;
   }
 
+  .sidebar-intro > p:last-child {
+    max-width: 460px;
+    font-size: 14px;
+  }
+
+  .resource-nav {
+    margin-top: 20px;
+  }
+
   .resource-link {
-    min-height: 108px;
+    min-height: 112px;
     gap: 8px;
     font-size: 10px;
   }
@@ -677,17 +813,21 @@ img {
     height: 29px;
   }
 
+  .sidebar-footer {
+    margin-top: 24px;
+  }
+
   .content-panel {
     height: auto;
     overflow: visible;
   }
 
   .resource-section {
-    padding-block: 44px 54px;
+    padding-block: 48px 58px;
   }
 
   .section-header {
-    margin-bottom: 26px;
+    margin-bottom: 28px;
   }
 
   .section-header h2 {
@@ -699,14 +839,26 @@ img {
   }
 
   .featured-banner img {
-    aspect-ratio: 1.35 / 1;
-    object-fit: cover;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .funds-intro,
+  .asset-group-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .funds-intro {
+    margin-top: 38px;
   }
 
   .wallpaper-grid {
     grid-template-columns: 1fr;
     gap: 15px;
-    margin-top: 22px;
   }
 
   .wallpaper-preview {
@@ -718,82 +870,51 @@ img {
     flex-direction: row;
   }
 
-  .brandbook-card {
+  .brandbook-panel {
     grid-template-columns: 62px minmax(0, 1fr);
-    gap: 18px;
-    padding: 20px;
+    gap: 16px;
+    padding: 18px;
   }
 
-  .brandbook-mark img {
-    width: 58px;
+  .brandbook-symbol {
+    width: 62px;
   }
 
-  .brandbook-preview {
-    height: 220px;
+  .brandbook-symbol svg {
+    width: 42px;
   }
 
-  .brandbook-actions {
+  .brandbook-copy h3 {
+    font-size: 17px;
+  }
+
+  .brandbook-panel > .download-button {
     grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .brandbook-actions h3 {
-    font-size: 19px;
   }
 
   .template-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
   }
 
-  .template-card {
-    display: grid;
-    grid-template-columns: 110px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 16px;
-    padding: 14px;
+  .logo-file {
+    grid-template-columns: 43px minmax(0, 1fr) auto;
+    gap: 9px;
   }
 
-  .template-art {
-    grid-row: span 2;
-    height: 100px;
+  .file-name {
+    font-size: 11px;
   }
 
-  .template-card h3 {
-    min-height: 0;
-    margin: 0 0 12px;
-    font-size: 14px;
-  }
-
-  .template-card .download-button {
-    justify-self: start;
-  }
-
-  .logos-download {
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 20px;
-  }
-
-  .logos-download h3 {
-    min-width: calc(100% - 70px);
-    align-self: center;
-    font-size: 16px;
-  }
-
-  .logos-download .download-button {
-    margin-left: 62px;
+  .file-action {
+    gap: 5px;
+    font-size: 10px;
   }
 }
 
+/* 15. Pantallas compactas */
 @media (max-width: 390px) {
   .resource-link {
-    min-height: 100px;
+    min-height: 102px;
     padding-inline: 3px;
     font-size: 9px;
   }
@@ -802,7 +923,7 @@ img {
     gap: 6px;
   }
 
-  .wallpaper-meta h3 {
+  .wallpaper-meta h4 {
     font-size: 11px;
   }
 
@@ -812,32 +933,18 @@ img {
     font-size: 10px;
   }
 
-  .brandbook-card {
-    grid-template-columns: 1fr;
+  .logo-file {
+    grid-template-columns: 38px minmax(0, 1fr);
   }
 
-  .brandbook-mark {
-    display: none;
-  }
-
-  .brandbook-preview {
-    height: 260px;
-  }
-
-  .brandbook-actions {
-    grid-column: 1;
-  }
-
-  .template-card {
-    grid-template-columns: 90px minmax(0, 1fr);
-  }
-
-  .logos-download .download-button {
-    margin-left: 0;
+  .file-action {
+    grid-column: 2;
+    margin-top: -8px;
+    margin-bottom: 10px;
   }
 }
 
-/* 14. Accesibilidad */
+/* 16. Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
