@@ -260,6 +260,7 @@ img {
 /* 06. Panel blanco desplazable */
 .content-panel {
   height: 100vh;
+  scroll-behavior: smooth;
   min-width: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -440,14 +441,14 @@ img {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 39px;
-  padding: 10px 13px;
+  min-height: 44px;
+  padding: 12px 17px;
   border: 1px solid var(--brand-red);
   border-radius: 0;
-  color: var(--brand-red);
-  background: #fff;
+  color: #fff;
+  background: var(--brand-red);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
   transition:
@@ -458,8 +459,8 @@ img {
 }
 
 .download-button svg {
-  width: 15px;
-  height: 15px;
+  width: 17px;
+  height: 17px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -469,7 +470,7 @@ img {
 
 .download-button:hover:not(:disabled) {
   color: #fff;
-  background: var(--brand-red);
+  background: var(--brand-red-dark);
   transform: translateY(-2px);
   box-shadow: 0 7px 18px rgba(204, 9, 47, .2);
 }
@@ -594,8 +595,15 @@ img {
   position: relative;
   min-height: 205px;
   padding: 22px;
-  border: 1px solid var(--line);
-  background: #fff;
+  border: 1px solid rgba(204, 9, 47, .3);
+  border-top: 3px solid var(--brand-red);
+  background: #FFFAFB;
+  transition: transform .3s var(--ease), box-shadow .3s ease;
+}
+
+.template-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(204, 9, 47, .1);
 }
 
 .template-number {
@@ -646,13 +654,16 @@ img {
   align-items: center;
   gap: 15px;
   min-height: 64px;
-  border-bottom: 1px solid var(--line);
-  transition: padding .25s var(--ease), background .25s ease;
+  border: 1px solid rgba(204, 9, 47, .18);
+  border-bottom: 1px solid rgba(204, 9, 47, .18);
+  background: #FFFAFB;
+  transition: padding .25s var(--ease), background .25s ease, border-color .25s ease;
 }
 
 .logo-file:hover {
   padding-inline: 10px;
-  background: #FFF9FA;
+  border-color: var(--brand-red);
+  background: #FFF0F3;
 }
 
 .file-type {
@@ -712,15 +723,37 @@ img {
   color: var(--brand-red);
 }
 
-/* 12. Animación de entrada y navegación activa */
-@media (prefers-reduced-motion: no-preference) {
-  .resource-section {
-    animation: section-appear .7s var(--ease) both;
+/* 12. Revelado al desplazarse y al navegar */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.resource-section.section-arrive {
+  animation: section-arrive .8s var(--ease);
+}
+
+@keyframes section-arrive {
+  0% { opacity: .72; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
-  @keyframes section-appear {
-    from { opacity: .65; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+  .resource-section.section-arrive {
+    animation: none;
   }
 }
 
@@ -833,6 +866,7 @@ img {
 
   .content-panel {
     height: auto;
+    scroll-behavior: smooth;
     overflow: visible;
   }
 
@@ -942,9 +976,9 @@ img {
   }
 
   .wallpaper-meta .download-button {
-    min-height: 35px;
-    padding: 8px;
-    font-size: 10px;
+    min-height: 39px;
+    padding: 9px 11px;
+    font-size: 12px;
   }
 
   .logo-file {
